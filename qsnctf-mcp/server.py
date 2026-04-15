@@ -9,8 +9,10 @@ import qsnctf_platform
 logger = structlog.get_logger(__name__)
 mcp = FastMCP("QSNCTF-MCP")
 
+# 全局句柄
+qsnctf_handle = None
 
-@mcp.tool(description="获取当前的日期及时间")
+@mcp.tool(description="获取青少年CTF服务器的当前日期及时间")
 def get_current_time() -> str:
     """
        获取当前日期和时间。
@@ -30,7 +32,7 @@ def get_current_time() -> str:
 
     return result
 
-@mcp.tool(description="获取平台信息")
+@mcp.tool(description="获取青少年CTF的平台信息")
 def get_platform_info() -> str:
     """
        获取平台信息。
@@ -43,7 +45,19 @@ def get_platform_info() -> str:
 
     return result
 
+@mcp.tool(description="验证青少年CTF的Bearer Token并查看个人信息")
+def verify_token(token: str) -> str:
+    """
+       验证Bearer Token。
 
+       返回:
+           验证结果信息
+       """
+    logger.info("正在验证Bearer Token")
+    global qsnctf_handle
+    qsnctf_handle = qsnctf_platform.PlatformBearer(token)
+    result = qsnctf_handle.verify_token()
+    return result
 
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
