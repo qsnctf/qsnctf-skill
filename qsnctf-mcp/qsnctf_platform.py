@@ -104,3 +104,51 @@ class PlatformExecute:
                 return f"签到失败：{response.status_code}"
         response.raise_for_status()
         return "签到成功"
+
+    def sign_in_status(self):
+        """
+        获取签到状态。
+        """
+        response = requests.get(PLATFORM_API_URL + "/api/api/sign_in", headers={"Authorization": f"Bearer {self.token}"})
+        if response.status_code != 200:
+            if response.status_code == 401:
+                return "Token 无效或已过期"
+            else:
+                return f"获取签到状态失败：{response.status_code}"
+        response.raise_for_status()
+        return self._format_user_info(response.json())
+
+    def get_popular_challenge_tags(self):
+        """
+        获取热门题目标签（手动分页）
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+
+        page = 1
+        all_results = []
+
+        while True:
+            response = requests.get(f"{PLATFORM_API_URL}/api/api/challenge_tags?page={page}", headers=headers)
+
+            if response.status_code != 200:
+                if response.status_code == 401:
+                    return "Token 无效或已过期"
+            data = response.json()
+            results = data.get("results", [])
+
+   
+            if not results:
+                break
+
+            all_results.extend(results)
+
+            page += 1
+
+        if not all_results:
+            return "暂无热门题目标签"
+
+
+        return "\n".join(
+            f"ID：{tag['id']}，名称：{tag['name']}，数量：{tag['count']}题"
+            for tag in all_results
+        )

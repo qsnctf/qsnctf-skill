@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """QSNCTF-MCP - 青少年CTF的官方MCP服务器"""
 
+from pydoc import describe
 import structlog
 from datetime import datetime
 from mcp.server.fastmcp import FastMCP
@@ -59,6 +60,23 @@ def verify_token(token: str) -> str:
     result = qsnctf_handle.verify_token()
     return result
 
+@mcp.tool(description="获取青少年CTF平台签到状态")
+def sign_in_status() -> str:
+    """
+       获取签到状态。
+
+       返回:
+           签到状态信息
+       """
+    logger.info("正在获取签到状态")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.sign_in_status()
+    return result
+
+
 @mcp.tool(description="青少年CTF平台签到")
 def sign_in() -> str:
     """
@@ -73,6 +91,22 @@ def sign_in() -> str:
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
     result = qsnctf_handle.sign_in_platform()
+    return result
+
+@mcp.tool(description="获取青少年CTF平台热门题目标签")
+def get_popular_challenge_tags() -> str:
+    """
+       获取热门题目标签。
+
+       返回:
+           热门题目标签信息
+       """
+    logger.info("正在获取热门题目标签")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.get_popular_challenge_tags()
     return result
 
 
