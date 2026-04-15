@@ -35,10 +35,10 @@ def get_platform_settings():
     except requests.RequestException as e:
         return f"获取失败：{str(e)}"
 
-# 需要登录的接口，但是用Bearer Token验证
-class PlatformBearer:
+# 需要登录的接口
+class PlatformExecute:
     """
-    平台Bearer Token接口。
+    平台执行接口。
     """
     def __init__(self, token: str):
         self.token = token
@@ -91,3 +91,16 @@ class PlatformBearer:
                 return f"验证失败：{response.status_code}"
         response.raise_for_status()
         return self._format_user_info(response.json())
+    
+    def sign_in_platform(self):
+        """
+        签到。
+        """
+        response = requests.post(PLATFORM_API_URL + "/api/api/sign_in", headers={"Authorization": f"Bearer {self.token}"})
+        if response.status_code != 200:
+            if response.status_code == 401:
+                return "Token 无效或已过期"
+            else:
+                return f"签到失败：{response.status_code}"
+        response.raise_for_status()
+        return "签到成功"

@@ -55,9 +55,27 @@ def verify_token(token: str) -> str:
        """
     logger.info("正在验证Bearer Token")
     global qsnctf_handle
-    qsnctf_handle = qsnctf_platform.PlatformBearer(token)
+    qsnctf_handle = qsnctf_platform.PlatformExecute(token)
     result = qsnctf_handle.verify_token()
     return result
+
+@mcp.tool(description="青少年CTF平台签到")
+def sign_in() -> str:
+    """
+       签到。
+
+       返回:
+           签到结果信息
+       """
+    logger.info("正在签到")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.sign_in_platform()
+    return result
+
+
 
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
