@@ -1,4 +1,7 @@
-from mcp.server import FastMCP
+"""
+QSNCTF MCP Server
+--------------------
+青少年CTF的官方MCP服务器
+"""
 
-app = FastMCP("qsnctf-mcp-server")
-
+__version__ = "0.1.0"
