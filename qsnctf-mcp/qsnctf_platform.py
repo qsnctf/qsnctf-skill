@@ -6,7 +6,7 @@ from dataclasses import dataclass
 # 全局变量
 PLATFORM_API_URL = "https://www.qsnctf.com/"
 
-def get_platform_settings() -> PlatformSettings:
+def get_platform_settings():
     """
     获取平台设置信息。
 
