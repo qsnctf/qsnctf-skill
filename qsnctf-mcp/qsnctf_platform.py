@@ -669,6 +669,59 @@ class PlatformExecute:
             )
 
         return "\n\n".join(result)
+
+    # https://www.qsnctf.com/api/api/races/{race_id}/individual_competition
+    def individual_competition(self, race_id: int) -> str:
+        """
+        个人赛报名。
+
+        参数:
+            race_id: 赛事ID
+        返回:
+            报名结果信息
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+        response = requests.post(
+            f"{PLATFORM_API_URL}api/api/races/{race_id}/individual_competition",
+            headers=headers
+        )
+
+        if response.status_code == 401:
+            return "Token 无效或已过期"
+        if response.status_code != 200:
+            return f"报名失败：{response.status_code}"
+
+        data = response.json()
+        if "detail" in data:
+            return f"报名失败：{data.get('detail')}"
+        return data.get("message", "报名成功")
+
+    # https://www.qsnctf.com/api/api/races/{race_id}/cancel_individual_competition
+    def cancel_individual_competition(self, race_id: int) -> str:
+        """
+        取消个人赛报名。
+
+        参数:
+            race_id: 赛事ID
+        返回:
+            取消报名结果信息
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+        response = requests.delete(
+            f"{PLATFORM_API_URL}api/api/races/{race_id}/cancel_individual_competition",
+            headers=headers
+        )
+
+        if response.status_code == 401:
+            return "Token 无效或已过期"
+        if response.status_code != 200:
+            return f"取消报名失败：{response.status_code}"
+
+        data = response.json()
+        if "detail" in data:
+            return f"取消报名失败：{data.get('detail')}"
+        return data.get("message", "取消报名成功")
+
     # https://www.qsnctf.com/api/api/races/141/team_info 获取竞赛/赛事团队信息
     def get_race_team_info(self, race_id: int) -> str:
         headers = {"Authorization": f"Bearer {self.token}"}

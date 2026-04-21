@@ -76,13 +76,25 @@ FLAG是CTF比赛中的"答案"，通常是一个特定格式的字符串。
 
 平台两大核心模块：
 1. 练习场（Practice）：日常练习区域，题目固定，随时可做，race_id固定为5
-2. 赛事（Race）：限时竞赛区域，有开始和结束时间，需要组队参加，race_id从赛事列表获取
+2. 赛事（Race）：限时竞赛区域，有开始和结束时间，需要报名后参加，race_id从赛事列表获取
 
 练习场与赛事的关键区别：
-- 练习场：个人练习，无时间限制，race_id=5
-- 赛事：团队竞赛，有时间限制，race_id从 get_race_list 获取
+- 练习场：个人练习，无时间限制，race_id=5，无需报名
+- 赛事：限时竞赛，有时间限制，race_id从 get_race_list 获取，必须先报名才能参赛
 - 赛事可能包含：CTF解题、理论考试、靶场攻防三种题型
 - 练习场只有CTF解题题型
+
+赛事模式：
+- 个人赛（mode=1）：个人独立参赛，使用 join_individual_competition 报名
+- 团队赛（mode=0）：组队参赛，需先创建或加入队伍
+- 两种模式均可通过 cancel_individual_competition 取消报名
+
+赛事报名流程：
+1. get_race_list() 获取赛事列表，查看赛事状态和报名状态
+2. 确认赛事的报名时间段（enroll_start_time ~ enroll_end_time）
+3. 个人赛：join_individual_competition(race_id) 报名
+4. 取消报名：cancel_individual_competition(race_id)，个人赛和团队赛均可取消
+5. 报名成功后，赛事开始即可参赛
 
 容器（Docker）说明：
 - 部分题目需要启动容器才能访问（如Web题、Pwn题）
@@ -103,25 +115,37 @@ FLAG是CTF比赛中的"答案"，通常是一个特定格式的字符串。
   8. renew_practice_container → 续期练习场已开启的容器
   9. get_practice_score_leaderboard → 查看练习场成绩排行榜
 
-二、赛事CTF解题流程：
+二、赛事参与流程：
   1. verify_token → 登录验证
   2. get_race_list → 获取赛事列表，找到目标赛事的race_id
-  3. get_race_challenge_types → 了解赛事题目分类
-  4. get_race_ctf_challenges → 浏览赛事CTF题目
-  5. 如需环境：issue_race_container → 启动容器获取URL
-  6. 解题后：submit_race_flag → 提交FLAG
-  7. get_race_container_list → 查看已efator（启容器
-  8. del_race_container → 删除不需要的容器
-  9. renew_race_container → 续期赛事已开启的容器
+  3. 报名赛事（必须先报名才能参赛）：
+     - 个人赛：join_individual_competition(race_id) → 报名
+     - 取消报名：cancel_individual_competition(race_id) → 取消（个人赛/团队赛均可）
+  4. 根据赛事类型选择参赛方式：
+     - CTF解题：get_race_ctf_challenges → issue_race_container → submit_race_flag
+     - 理论考试：get_race_theoretical_info → start_theoretical_exam → get_theoretical_questions → submit_theoretical_answer
+     - 靶场攻防：get_target_challenges → start_target_vm → check_target_task / submit_target_flag
 
-三、赛事理论考试流程：
+三、赛事CTF解题流程：
+  1. verify_token → 登录验证
+  2. get_race_list → 获取赛事列表，找到目标赛事的race_id
+  3. join_individual_competition(race_id) → 报名（如未报名）
+  4. get_race_challenge_types → 了解赛事题目分类
+  5. get_race_ctf_challenges → 浏览赛事CTF题目
+  6. 如需环境：issue_race_container → 启动容器获取URL
+  7. 解题后：submit_race_flag → 提交FLAG
+  8. get_race_container_list → 查看已开启容器
+  9. del_race_container → 删除不需要的容器
+  10. renew_race_container → 续期赛事已开启的容器
+
+四、赛事理论考试流程：
   1. get_race_theoretical_info → 查看考试信息（时间、题数等）
   2. start_theoretical_exam → 开始考试，获取record_id
   3. get_theoretical_questions → 获取题目和选项
   4. submit_theoretical_answer → 逐题提交答案
   5. get_theoretical_result → 查看考试结果
 
-四、赛事靶场流程：
+五、赛事靶场流程：
   1. get_target_team_info → 查看团队信息
   2. get_target_challenges → 浏览靶场题目
   3. start_target_vm → 启动靶机
@@ -175,12 +199,29 @@ def workflow_guide(intent: str) -> str:
 【赛事参与流程】
 1. verify_token(token) — 首次使用必须先登录
 2. get_race_list() — 获取所有赛事，找到目标赛事的race_id
-3. 根据赛事类型选择：
+3. 报名赛事（必须先报名才能参赛）：
+   - 个人赛：join_individual_competition(race_id) — 报名参加个人赛
+   - 取消报名：cancel_individual_competition(race_id) — 取消已报名的赛事（个人赛/团队赛均可）
+4. 根据赛事类型选择：
    - CTF解题：get_race_ctf_challenges(race_id) → issue_race_container → submit_race_flag
    - 理论考试：get_race_theoretical_info(race_id) → start_theoretical_exam → get_theoretical_questions → submit_theoretical_answer
    - 靶场攻防：get_target_challenges(race_id) → start_target_vm → check_target_task / submit_target_flag
-4. get_race_notice(race_id) — 查看赛事公告
-5. 各类排行榜：get_race_solving_leaderboard / get_race_score_leaderboard 等
+5. get_race_notice(race_id) — 查看赛事公告
+6. 各类排行榜：get_race_solving_leaderboard / get_race_score_leaderboard 等
+""",
+        "报名": """
+【赛事报名流程】
+1. verify_token(token) — 首次使用必须先登录
+2. get_race_list() — 获取赛事列表，查看赛事的报名状态和报名时间
+3. 确认赛事信息：
+   - 报名状态：is_enroll（已报名/未报名）
+   - 报名时间：enroll_start_time ~ enroll_end_time
+   - 赛事模式：mode（1=个人赛，0=团队赛）
+4. 报名操作：
+   - 个人赛：join_individual_competition(race_id) — 报名
+5. 取消报名：
+   - cancel_individual_competition(race_id) — 取消已报名的赛事（个人赛和团队赛均可取消）
+6. 报名成功后，等待赛事开始即可参赛
 """,
         "签到": """
 【签到流程】
@@ -248,7 +289,7 @@ def workflow_guide(intent: str) -> str:
    - 赛事：get_race_list() 获取赛事列表
    - 签到：sign_in()
    - 排行榜：get_practice_score_leaderboard() 或赛事排行
-3. 如需更详细的流程指引，请用更具体的意图再次调用，如：做题、比赛、理论考试、靶场、签到、排行榜、成绩
+3. 如需更详细的流程指引，请用更具体的意图再次调用，如：做题、比赛、报名、理论考试、靶场、签到、排行榜、成绩
 """
 
 
@@ -557,6 +598,36 @@ def get_race_notice(race_id: int, page: int = 1, page_size: int = 10) -> str:
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
     return qsnctf_handle.get_race_notice(race_id, page, page_size)
+
+
+@mcp.tool(description="【赛事】报名参加个人赛。前置条件：verify_token。需要先从 get_race_list 获取race_id。仅个人赛(mode=1)可使用此接口报名。")
+def join_individual_competition(race_id: int) -> str:
+    """
+    报名参加个人赛。
+
+    参数:
+        race_id: 赛事ID（必填），从 get_race_list 获取
+    """
+    logger.info("正在报名个人赛")
+    global qsnctf_handle
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    return qsnctf_handle.individual_competition(race_id)
+
+
+@mcp.tool(description="【赛事】取消赛事报名。前置条件：verify_token。需要先从 get_race_list 获取race_id。已报名的赛事（个人赛或团队赛）均可取消，取消后无法参赛。")
+def cancel_individual_competition(race_id: int) -> str:
+    """
+    取消赛事报名。
+
+    参数:
+        race_id: 赛事ID（必填），从 get_race_list 获取
+    """
+    logger.info("正在取消赛事报名")
+    global qsnctf_handle
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    return qsnctf_handle.cancel_individual_competition(race_id)
 
 
 # ============================================================
