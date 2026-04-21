@@ -1,6 +1,16 @@
 # 青少年CTF MCP
 这是青少年CTF的官方MCP服务器，用于提供与平台交互的接口。
 
+# 启动服务器
+在项目的`qsnctf-mcp`目录下执行以下命令启动服务器：
+```
+python server.py
+```
+依赖：
+- requests
+- mcp[cli]
+- structlog
+
 # 开发导入Json
 
 ```json
