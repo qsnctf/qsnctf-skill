@@ -327,3 +327,42 @@ class PlatformExecute:
             return "提交失败：回答错误"
         return data.get("message", "提交成功")
    
+   # 下发Docker容器 
+   # https://www.qsnctf.com/api/api/races/5/challenge/10/docker
+    def start_container(self, challenge_id: int, id: int) -> str:
+        """
+        下发Docker容器。
+
+        参数:
+            challenge_id: 练习场题目ID
+            id: 提交的试卷ID，赛事可指定，练习场为固定值5
+        返回:
+            下发结果信息
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+        response = requests.post(f"{PLATFORM_API_URL}api/api/races/{id}/challenge/{challenge_id}/docker", headers=headers)
+        if response.status_code == 401:
+            return "Token 无效或已过期"
+        if response.status_code != 200:
+            return f"请求失败：{response.status_code}"
+
+        data = response.json()
+        # 如果 detail 存在，则返回错误信息
+        if data.get("detail"):
+            return data.get("detail")
+
+        if "container_id" not in data:
+            return "下发失败：容器ID不存在"
+        docker_urls = data.get('docker_url', [])
+        if isinstance(docker_urls, list):
+            urls_str = "、".join(f"容器URL{i+1}：{url}" for i, url in enumerate(docker_urls)) if docker_urls else "无"
+        else:
+            urls_str = f"容器URL：{docker_urls}" if docker_urls else "无"
+        return f"下发成功，容器ID：{data.get('container_id', '')}，{urls_str}，过期时间：1小时"
+
+
+
+
+
+   # 获取容器列表 
+   # https://www.qsnctf.com/api/api/races/5/container

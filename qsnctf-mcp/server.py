@@ -173,7 +173,25 @@ def submit_flag(challenge_id: int, flag: str) -> str:
 
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
-    result = qsnctf_handle.submit_flag(challenge_id, flag)
+    result = qsnctf_handle.submit_flag(challenge_id, id=5, flag=flag)
+    return result
+
+@mcp.tool(description="下发练习场题目容器/Docker/环境以获取URL")
+def issue_container_url(challenge_id: int) -> str:
+    """
+       下发练习场题目容器URL。
+
+       参数:
+           challenge_id: 练习场题目ID
+       返回:
+           下发结果信息
+       """
+    logger.info("正在下发练习场题目容器URL")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.start_container(challenge_id, id=5)
     return result
 
 
