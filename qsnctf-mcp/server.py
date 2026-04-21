@@ -42,7 +42,7 @@ def get_platform_info() -> str:
            以格式化字符串形式返回平台信息
        """
     logger.info("正在获取平台信息")
-    result = qsnctf_platform.get_platform_info()
+    result = qsnctf_platform.get_platform_settings()
 
     return result
 
@@ -107,6 +107,54 @@ def get_popular_challenge_tags() -> str:
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
     result = qsnctf_handle.get_popular_challenge_tags()
+    return result
+
+@mcp.tool(description="获取青少年CTF平台练习场的题目类型/分类")
+def get_practice_challenge_types() -> str:
+    """
+       获取练习场题目类型/分类。
+
+       返回:
+           练习场题目类型信息
+       """
+    logger.info("正在获取练习场题目类型")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.get_practice_challenge_types()
+    return result
+
+
+@mcp.tool(description="获取青少年CTF平台练习场的题目列表，支持查询、分类（需ID）、难度等级等")
+def get_practice_challenges(category_id: int = None, difficulty: int = None, keyword: str = None, user_answer: bool = None, user_favorite: bool = None, tag_ids: str = None) -> str:
+    """
+       获取练习场题目列表。
+
+       参数:
+           category_id: 题目分类ID （可选）
+           difficulty: 难度等级 1-10 （可选）
+           keyword: 搜索关键词（标题） （可选）
+           user_answer: 是否已解答 （可选） true: 已解答, false: 未解答
+           user_favorite: 是否收藏题目 （可选） true: 收藏, false: 不收藏
+           tag_ids: 题目标签ID列表（逗号分隔） （可选）
+
+       返回:
+           练习场题目列表信息
+       """
+    logger.info("正在获取练习场题目列表")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.get_practice_challenges(
+        category_id=category_id,
+        difficulty=difficulty,
+        keyword=keyword,
+        user_answer=user_answer,
+        user_favorite=user_favorite,
+        tag_ids=tag_ids
+    )
     return result
 
 

@@ -152,3 +152,141 @@ class PlatformExecute:
             f"ID：{tag['id']}，名称：{tag['name']}，数量：{tag['count']}题"
             for tag in all_results
         )
+    
+    def get_practice_challenge_types(self):
+        """
+        获取练习场题目类型。
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+
+        response = requests.get(f"{PLATFORM_API_URL}/api/api/races/5/category", headers=headers)
+
+        if response.status_code != 200:
+            if response.status_code == 401:
+                return "Token 无效或已过期"
+        data = response.json()
+        results = data.get("results", [])
+
+        if not results:
+            return "暂无练习场题目类型"
+
+        return "\n".join(
+            f"ID：{category['id']}，名称：{category['name']}， 已解答：{category['answer_count']}题, 共{category['count']}题"
+            for category in results
+        )
+    
+    def get_practice_challenges(self, category_id: int = None, difficulty: int = None, keyword: str = None, user_answer: bool = None, user_favorite: bool = None, tag_ids: str = None):
+        """
+        获取练习场题目。
+        参数:
+            category_id: 题目分类ID （可选）
+            difficulty: 难度等级 1-10 （可选）
+            keyword: 搜索关键词（标题） （可选）
+            user_answer: 是否已解答 （可选） true: 已解答, false: 未解答
+            user_favorite: 是否收藏题目 （可选） true: 收藏, false: 不收藏
+            tag_ids: 题目目标签ID列表（逗号分隔） （可选）
+
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+
+        params = {}
+        if category_id is not None:
+            params["category"] = category_id
+        if difficulty is not None:
+            params["difficulty"] = difficulty
+        if keyword is not None:
+            params["keyword"] = keyword
+        if user_answer is not None:
+            params["user_answer"] = str(user_answer).lower()
+        if user_favorite is not None:
+            params["user_favorite"] = str(user_favorite).lower()
+        if tag_ids is not None:
+            params["tag_ids"] = tag_ids
+
+        params["page"] = 1
+        params["page_size"] = 500
+
+        response = requests.get(
+            f"{PLATFORM_API_URL}/api/api/races/5/ctf/challenge",
+            headers=headers,
+            params=params
+        )
+
+        if response.status_code == 401:
+            return "Token 无效或已过期"
+        if response.status_code != 200:
+            return f"请求失败：{response.status_code}"
+
+        data = response.json()
+        total = data.get("count", 0)
+        results = data.get("results", [])
+
+        if not results:
+            return "暂无练习场题目"
+
+        def format_challenge(challenge):
+            cid = challenge.get("id", "")
+            question = challenge.get("question", "未知")
+            diff = challenge.get("difficulty", 0)
+            desc = challenge.get("description", "")
+            file_list = challenge.get("file_list", [])
+            answer_count = challenge.get("answer_count", 0)
+            score = challenge.get("score", 0)
+            hints = challenge.get("hints", [])
+            ranking = challenge.get("ranking", [])
+            status = challenge.get("status", False)
+            image = challenge.get("image")
+            is_static_score = challenge.get("is_static_score", False)
+            tag = challenge.get("tag", [])
+            favorite_count = challenge.get("favorite_count", 0)
+            is_favorite = challenge.get("is_favorite", False)
+            env_type = challenge.get("env_type", 0)
+
+            files_str = ""
+            if file_list:
+                file_items = []
+                for f in file_list:
+                    file_items.append(f"{f.get('file_name', '未知')} ({f.get('file_url', '')})")
+                files_str = "\n    ".join(file_items)
+            else:
+                files_str = "无"
+
+            hints_str = "、".join(str(h) for h in hints) if hints else "无"
+
+            ranking_str = ""
+            if ranking:
+                rank_items = []
+                for r in ranking:
+                    rank_items.append(f"{r.get('name', '未知')}（ID: {r.get('id', '')}）")
+                ranking_str = "、".join(rank_items)
+            else:
+                ranking_str = "无"
+
+            tags_str = "、".join(t.get("name", "") for t in tag) if tag else "无"
+
+            lines = [
+                f"题目 ID: {cid}",
+                f"题目名称：{question}",
+                f"难度等级：{diff}",
+                f"题目描述：{desc}",
+                f"附件文件：{files_str}",
+                f"解答人数：{answer_count}",
+                f"题目分数：{score}",
+                f"题目提示：{hints_str}",
+                f"解题排名（前三）：{ranking_str}",
+                f"是否已解答：{"是" if status else "否"}",
+                f"动态容器镜像：{image or '无'}",
+                f"静态分数：{"是" if is_static_score else "否"}",
+                f"题目标签：{tags_str}",
+                f"收藏人数：{favorite_count}",
+                f"是否已收藏：{"是" if is_favorite else "否"}",
+                f"环境类型：{env_type}",
+            ]
+            return "\n".join(lines)
+
+        challenge_outputs = []
+        for idx, challenge in enumerate(results, 1):
+            challenge_outputs.append(f"--- 第 {idx} 题 ---\n{format_challenge(challenge)}")
+
+        header = f"共 {total} 道题目，当前返回 {len(results)} 道：\n"
+        return header + "\n\n".join(challenge_outputs)
