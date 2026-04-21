@@ -290,3 +290,40 @@ class PlatformExecute:
 
         header = f"共 {total} 道题目，当前返回 {len(results)} 道：\n"
         return header + "\n\n".join(challenge_outputs)
+
+    def submit_flag(self, challenge_id: int, id: int, flag: str) -> str:
+        """
+        提交练习场题目FLAG。
+
+        参数:
+            challenge_id: 练习场题目ID
+            id: 提交的试卷ID，赛事可指定，练习场为固定值5
+            flag: 提交的FLAG
+        返回:
+            提交结果信息
+        """
+        headers = {"Authorization": f"Bearer {self.token}"}
+
+        data = {
+            "challenge_id": challenge_id,
+            "flag": flag,
+            "id": id
+        }
+
+        response = requests.post(
+            f"{PLATFORM_API_URL}api/api/races/{id}/challenge/{challenge_id}/flag",
+            headers=headers,
+            json=data
+        )
+
+        if response.status_code == 401:
+            return "Token 无效或已过期"
+        if response.status_code != 200:
+            return f"请求失败：{response.status_code}"
+
+        data = response.json()
+        # 如果 detail 存在，内容等于 回答错误 ，则返回错误信息
+        if data.get("detail") == "回答错误":
+            return "提交失败：回答错误"
+        return data.get("message", "提交成功")
+   

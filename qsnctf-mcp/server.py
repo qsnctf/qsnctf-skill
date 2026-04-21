@@ -157,6 +157,25 @@ def get_practice_challenges(category_id: int = None, difficulty: int = None, key
     )
     return result
 
+@mcp.tool(description="提交练习场题目FLAG")
+def submit_flag(challenge_id: int, flag: str) -> str:
+    """
+       提交练习场题目FLAG。
+
+       参数:
+           challenge_id: 练习场题目ID
+           flag: 提交的FLAG
+       返回:
+           提交结果信息
+       """
+    logger.info("正在提交练习场题目FLAG")
+    global qsnctf_handle
+
+    if qsnctf_handle is None:
+        return "请先调用 verify_token 进行登录"
+    result = qsnctf_handle.submit_flag(challenge_id, flag)
+    return result
+
 
 
 if __name__ == "__main__":
