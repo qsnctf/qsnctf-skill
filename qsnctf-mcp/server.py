@@ -428,7 +428,7 @@ def get_team_ctf_dynamic(race_id: int) -> str:
     return result
 
 @mcp.tool(description="获取赛事CTF题目类型")
-def get_practice_challenge_types(race_id: int) -> str:
+def get_race_practice_challenge_types(race_id: int) -> str:
     """
        获取赛事CTF题目类型。
 
@@ -483,7 +483,7 @@ def get_race_ctf_challenge(race_id: int) -> str:
 
 
 @mcp.tool(description="提交赛事中CTF题目FLAG")
-def submit_flag(challenge_id: int, flag: str, id: int = 5) -> str:
+def submit_race_flag(challenge_id: int, flag: str, id: int) -> str:
     """
        提交赛事中CTF题目FLAG。
 
@@ -503,7 +503,7 @@ def submit_flag(challenge_id: int, flag: str, id: int = 5) -> str:
     return result
 
 @mcp.tool(description="下发/开启/启动赛事中CTF题目容器/Docker/环境以获取URL")
-def issue_container_url(challenge_id: int) -> str:
+def issue_race_container_url(challenge_id: int, id: int) -> str:
     """
        下发/开启/启动赛事中CTF题目容器URL。
        如果用户只给了题目名称，你需要先使用 get_race_ctf_challenge 获取题目ID。
@@ -877,10 +877,10 @@ def get_question_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -
 # ========================
 # 积分榜单
 # ========================
-@mcp.tool(description="获取积分榜单（Score Leaderboard）")
-def get_score_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
+@mcp.tool(description="获取赛事积分榜单（Score Leaderboard）")
+def get_race_score_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
     """
-    获取积分榜单
+    获取赛事积分榜单
 
     参数:
         race_id: 竞赛/赛事ID （必填） 可先从 get_race_list 获取竞赛/赛事ID
@@ -890,7 +890,7 @@ def get_score_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> s
     返回:
         积分榜单
     """
-    logger.info("正在获取积分榜单")
+    logger.info("正在获取赛事积分榜单")
     global qsnctf_handle
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
@@ -900,10 +900,10 @@ def get_score_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> s
 # ========================
 # 单人榜单
 # ========================
-@mcp.tool(description="获取单人榜单（Individual Leaderboard）")
-def get_individual_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
+@mcp.tool(description="获取赛事单人榜单（Individual Leaderboard）")
+def get_race_individual_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
     """
-    获取单人榜单
+    获取赛事单人榜单
 
     参数:
         race_id: 竞赛/赛事ID （必填） 可先从 get_race_list 获取竞赛/赛事ID
@@ -913,7 +913,7 @@ def get_individual_leaderboard(race_id: int, page: int = 1, page_size: int = 20)
     返回:
         单人榜单
     """
-    logger.info("正在获取单人榜单")
+    logger.info("正在获取赛事单人榜单")
     global qsnctf_handle
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
@@ -923,10 +923,10 @@ def get_individual_leaderboard(race_id: int, page: int = 1, page_size: int = 20)
 # ========================
 # 理论榜单
 # ========================
-@mcp.tool(description="获取理论榜单（Theory Leaderboard）")
-def get_theory_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
+@mcp.tool(description="获取赛事理论榜单（Theory Leaderboard）")
+def get_race_theory_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
     """
-    获取理论榜单
+    获取赛事理论榜单
 
     参数:
         race_id: 竞赛/赛事ID （必填） 可先从 get_race_list 获取竞赛/赛事ID
@@ -936,7 +936,7 @@ def get_theory_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> 
     返回:
         理论榜单
     """
-    logger.info("正在获取理论榜单")
+    logger.info("正在获取赛事理论榜单")
     global qsnctf_handle
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
@@ -946,10 +946,10 @@ def get_theory_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> 
 # ========================
 # 靶场榜单
 # ========================
-@mcp.tool(description="获取靶场榜单（Target Leaderboard）")
-def get_target_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
+@mcp.tool(description="获取赛事靶场榜单（Target Leaderboard）")
+def get_race_target_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
     """
-    获取靶场榜单
+    获取赛事靶场榜单
 
     参数:
         race_id: 竞赛/赛事ID （必填） 可先从 get_race_list 获取竞赛/赛事ID
@@ -959,7 +959,7 @@ def get_target_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> 
     返回:
         靶场榜单
     """
-    logger.info("正在获取靶场榜单")
+    logger.info("正在获取赛事靶场榜单")
     global qsnctf_handle
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
@@ -969,10 +969,10 @@ def get_target_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> 
 # ========================
 # 总榜
 # ========================
-@mcp.tool(description="获取竞赛总榜（Overall Leaderboard）")
-def get_overall_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
+@mcp.tool(description="获取赛事总榜（Overall Leaderboard）")
+def get_race_overall_leaderboard(race_id: int, page: int = 1, page_size: int = 20) -> str:
     """
-    获取竞赛总榜
+    获取赛事总榜
 
     参数:
         race_id: 竞赛/赛事ID （必填） 可先从 get_race_list 获取竞赛/赛事ID
@@ -982,7 +982,7 @@ def get_overall_leaderboard(race_id: int, page: int = 1, page_size: int = 20) ->
     返回:
         竞赛总榜
     """
-    logger.info("正在获取竞赛总榜")
+    logger.info("正在获取赛事总榜")
     global qsnctf_handle
     if qsnctf_handle is None:
         return "请先调用 verify_token 进行登录"
