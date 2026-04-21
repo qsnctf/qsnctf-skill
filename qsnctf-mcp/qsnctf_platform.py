@@ -105,19 +105,6 @@ class PlatformExecute:
         response.raise_for_status()
         return "签到成功"
 
-    def sign_in_status(self):
-        """
-        获取签到状态。
-        """
-        response = requests.get(PLATFORM_API_URL + "/api/api/sign_in", headers={"Authorization": f"Bearer {self.token}"})
-        if response.status_code != 200:
-            if response.status_code == 401:
-                return "Token 无效或已过期"
-            else:
-                return f"获取签到状态失败：{response.status_code}"
-        response.raise_for_status()
-        return self._format_user_info(response.json())
-
     def get_popular_challenge_tags(self):
         """
         获取热门题目标签（手动分页）

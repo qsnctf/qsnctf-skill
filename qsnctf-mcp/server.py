@@ -169,7 +169,7 @@ def workflow_guide(intent: str) -> str:
 - get_practice_dynamic() — 查看其他人的解题动态
 - get_practice_score_leaderboard() — 查看练习场排行榜
 - get_practice_gold_coins() — 查看金币记录
-- sign_in_status() / sign_in() — 查看/执行签到
+- sign_in() — 查看/执行签到
 """,
         "比赛": """
 【赛事参与流程】
@@ -185,8 +185,7 @@ def workflow_guide(intent: str) -> str:
         "签到": """
 【签到流程】
 1. verify_token(token) — 首次使用必须先登录
-2. sign_in_status() — 查看今日签到状态
-3. sign_in() — 执行签到
+2. sign_in() — 执行签到
 """,
         "排行榜": """
 【排行榜查看流程】
@@ -247,7 +246,7 @@ def workflow_guide(intent: str) -> str:
 2. 根据需求选择模块：
    - 练习场：get_practice_challenges() 浏览题目
    - 赛事：get_race_list() 获取赛事列表
-   - 签到：sign_in_status() / sign_in()
+   - 签到：sign_in()
    - 排行榜：get_practice_score_leaderboard() 或赛事排行
 3. 如需更详细的流程指引，请用更具体的意图再次调用，如：做题、比赛、理论考试、靶场、签到、排行榜、成绩
 """
@@ -296,14 +295,6 @@ def verify_token(token: str) -> str:
 # ============================================================
 # 第三部分：用户日常操作（签到、通知等）
 # ============================================================
-
-@mcp.tool(description="【日常】获取今日签到状态。前置条件：verify_token。")
-def sign_in_status() -> str:
-    logger.info("正在获取签到状态")
-    global qsnctf_handle
-    if qsnctf_handle is None:
-        return "请先调用 verify_token 进行登录"
-    return qsnctf_handle.sign_in_status()
 
 
 @mcp.tool(description="【日常】执行每日签到，可获得金币奖励。前置条件：verify_token。")
