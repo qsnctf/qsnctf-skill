@@ -36,7 +36,7 @@ metadata:
 - 基础地址：`https://www.qsnctf.com`
 - 认证头：`X-API-Key: <API-Key>`（仅 `tsk_` 开头的 API-Key 使用此头；旧的 Bearer Token 方式仅作兼容）
 - 可使用本 Skill 的辅助脚本读取环境变量 `QSNCTF_API_KEY`，避免把 Key 放进命令行参数或文件：
-  `python scripts/qsnctf_api.py GET /api/profile`
+  `python scripts/qsnctf_api.py get_profile`
 - 不要调用 `/admin/**`、`/api/admin/**`、`/api/api_key*`、`/api/auth/**`、`/challenge_password`、`/login_out`、`/forget_password`、`/update_phone_number`、`/update_email`，也不要修改 `/profile`；这些接口会被 API-Key 鉴权拒绝，账号安全操作应要求用户登录网页完成。
 - 不要尝试访问其他用户账号、后台管理接口或绕过权限；遇到 401/403 如实告知原因。
 
@@ -47,6 +47,7 @@ metadata:
 - 容器和靶机通常有有效期，启动/续期前提醒用户；不要批量开启或销毁资源。
 - 不采集、不回显 Flag 明文、API-Key、密码等敏感信息；返回结果用中文归纳，保留关键字段，避免整段原始 JSON 刷屏。
 - 所有 API 调用失败时给出状态码和平台返回的 `detail`，不要把 Key 带进错误信息。
+- 用户通常不知道赛事 ID 或题目 ID：先调用列表接口（如 `get_races`、`get_practice_categories`、`get_practice_challenges`、`get_race_challenges`）按赛事名称、时间、题目名称定位，不要反问用户“赛事 ID 是多少”。
 
 ## 功能范围
 
