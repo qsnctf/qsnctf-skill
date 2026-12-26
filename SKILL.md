@@ -30,7 +30,7 @@ metadata:
 - 基础地址：`https://www.qsnctf.com`
 - 认证头：`X-API-Key: <API-Key>`（仅 `tsk_` 开头的 API-Key 使用此头；旧的 Bearer Token 方式仅作兼容）
 - 可使用本 Skill 的辅助脚本读取环境变量 `QSNCTF_API_KEY`，避免把 Key 放进命令行参数或文件：
-  `python scripts/qsnctf_request.py GET /api/profile`
+  `python scripts/qsnctf_api.py GET /api/profile`
 - 不要调用 `/admin/**`、`/api/admin/**`、`/api/api_key*`、`/api/auth/**`、`/challenge_password`、`/login_out`、`/forget_password`、`/update_phone_number`、`/update_email`，也不要修改 `/profile`；这些接口会被 API-Key 鉴权拒绝，账号安全操作应要求用户登录网页完成。
 - 不要尝试访问其他用户账号、后台管理接口或绕过权限；遇到 401/403 如实告知原因。
 
@@ -44,7 +44,7 @@ metadata:
 
 ## 功能范围
 
-完整接口、参数与风险等级见 `references/api.md`，覆盖：
+所有平台接口方法和地址已集中到 `scripts/qsnctf_api.py` 的 `QSNCTFClient` 中，可用 `python scripts/qsnctf_api.py list` 查看完整方法列表；参数、风险等级见 `references/api.md`，覆盖：
 
 - 平台公开设置、个人资料、每日签到、公告、题目标签
 - 练习场题目分类、题目列表、提交 Flag、容器启动/列表/销毁/续期、动态、积分榜、金币记录

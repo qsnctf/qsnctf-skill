@@ -8,7 +8,7 @@
 
 - `SKILL.md`：Skill 主说明与操作规范
 - `references/api.md`：平台 API-Key 接口清单
-- `scripts/qsnctf_request.py`：读取 `QSNCTF_API_KEY` 的请求辅助脚本
+- `scripts/qsnctf_api.py`：完整平台 API 客户端，所有接口方法/地址均在此脚本中；读取环境变量 `QSNCTF_API_KEY`
 
 ## 使用方式
 

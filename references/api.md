@@ -1,5 +1,7 @@
 # 青少年CTF平台 API 接口清单（API-Key）
 
+> 脚本实现：`scripts/qsnctf_api.py`（`QSNCTFClient`），下面列出的接口均有对应方法；可用 `python scripts/qsnctf_api.py list` 查看方法名。
+
 基础地址：`https://www.qsnctf.com`；认证头：`X-API-Key: <tsk_...>`。
 
 > 写操作请在执行前向用户说明并确认；Flag、考试答案、容器/靶机销毁等操作不可逆或影响比赛成绩。
