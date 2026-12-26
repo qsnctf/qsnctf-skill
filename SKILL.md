@@ -47,7 +47,7 @@ metadata:
 - 容器和靶机通常有有效期，启动/续期前提醒用户；不要批量开启或销毁资源。
 - 不采集、不回显 Flag 明文、API-Key、密码等敏感信息；返回结果用中文归纳，保留关键字段，避免整段原始 JSON 刷屏。
 - 所有 API 调用失败时给出状态码和平台返回的 `detail`，不要把 Key 带进错误信息。
-- 用户通常不知道赛事 ID 或题目 ID：先调用列表接口（如 `get_races`、`get_practice_categories`、`get_practice_challenges`、`get_race_challenges`）按赛事名称、时间、题目名称定位，不要反问用户“赛事 ID 是多少”。
+- 用户习惯用名称而不是 ID：先调用列表接口（如 `get_races`、`get_practice_categories`、`get_practice_challenges`、`get_race_challenges`）按赛事名称、时间、题目名称匹配定位；匹配到多个时向用户确认具体是哪一场/哪一道，不要把内部 ID 反问给用户。
 
 ## 功能范围
 
