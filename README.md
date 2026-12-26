@@ -4,6 +4,12 @@
 
 原 MCP 方案已切换为 Skill，仓库内容现在以 Skill 形式维护。
 
+## 让 AI 安装（复制以下提示词）
+
+```text
+请安装并启用青少年CTF Skill：读取 https://github.com/qsnctf/qsnctf-skill 中的 SKILL.md、references/api.md 和 scripts/qsnctf_api.py，按 Skill 说明使用；操作平台前先提醒我提供以 tsk_ 开头的青少年CTF API-Key，并遵守 Skill 中的安全要求与写操作确认规则。
+```
+
 ## 文件说明
 
 - `SKILL.md`：Skill 主说明与操作规范

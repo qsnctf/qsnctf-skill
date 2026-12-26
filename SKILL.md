@@ -12,6 +12,12 @@ metadata:
 
 # 青少年CTF平台 Skill
 
+## 让 AI 安装（复制以下提示词）
+
+```text
+请安装并启用青少年CTF Skill：读取 https://github.com/qsnctf/qsnctf-skill 中的 SKILL.md、references/api.md 和 scripts/qsnctf_api.py，按 Skill 说明使用；操作平台前先提醒我提供以 tsk_ 开头的青少年CTF API-Key，并遵守 Skill 中的安全要求与写操作确认规则。
+```
+
 ## When to Use
 
 当用户要求操作青少年CTF平台（www.qsnctf.com）时使用，包括个人资料、签到、公告、练习场、赛事报名、CTF/理论/靶场题目、容器/靶机、排行榜、动态、WP 等平台现有功能。
